@@ -36,7 +36,8 @@ export function createApp(options: AppOptions = {}) {
   app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:', 'blob:'], connectSrc: ["'self'", ...(settings.supabaseUrl ? [settings.supabaseUrl, settings.supabaseUrl.replace('https:', 'wss:')] : [])] } } }));
   app.use(cors({ origin: settings.clientOrigin, credentials: false }));
   app.use(express.json({ limit: '300kb' }));
-  app.get('/api/health', (_req, res) => res.json({ configured: Boolean(settings.supabaseUrl && settings.supabaseKey), extractorConfigured: Boolean((settings.xaiKey && settings.xaiModel) || (settings.openaiKey && settings.openaiModel)) }));
+  app.use((req, _res, next) => { console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`); next(); });
+  app.get('/api/health', (_req, res) => res.json({ configured: Boolean(settings.supabaseUrl && settings.supabaseKey), extractorConfigured: Boolean(settings.groqKey || settings.openaiKey || settings.xaiKey) }));
   app.use('/api', rateLimit({ windowMs: 60_000, limit: 100, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many requests. Please wait a minute.' } }));
   app.use('/api', asyncRoute(async (req, res, next) => {
     const match = /^Bearer (\S+)$/.exec(req.headers.authorization || '');
@@ -122,7 +123,7 @@ export function createApp(options: AppOptions = {}) {
   app.post('/api/candidates/:id/process', processingLimit, asyncRoute(async (req, res) => {
     const candidate = await ownCandidate(res, req.params.id);
     const job = await ownJob(res, candidate.job_id);
-    if (!settings.xaiKey || !settings.xaiModel) throw new ApiError(503, 'CV extraction is not configured. Add XAI_API_KEY and XAI_MODEL on the server, then retry.');
+    if (!settings.groqKey && !settings.openaiKey && !settings.xaiKey) throw new ApiError(503, 'CV extraction is not configured. Add GROQ_API_KEY, OPENAI_API_KEY or XAI_API_KEY on the server, then retry.');
     const { db, userId } = res.locals as LocalState;
     // Claim in PostgreSQL so concurrent API processes cannot both start paid extraction.
     // A crashed worker can be retried after five minutes.
