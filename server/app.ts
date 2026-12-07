@@ -36,7 +36,7 @@ export function createApp(options: AppOptions = {}) {
   app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:', 'blob:'], connectSrc: ["'self'", ...(settings.supabaseUrl ? [settings.supabaseUrl, settings.supabaseUrl.replace('https:', 'wss:')] : [])] } } }));
   app.use(cors({ origin: settings.clientOrigin, credentials: false }));
   app.use(express.json({ limit: '300kb' }));
-  app.get('/api/health', (_req, res) => res.json({ configured: Boolean(settings.supabaseUrl && settings.supabaseKey), extractorConfigured: Boolean(settings.xaiKey && settings.xaiModel) }));
+  app.get('/api/health', (_req, res) => res.json({ configured: Boolean(settings.supabaseUrl && settings.supabaseKey), extractorConfigured: Boolean((settings.xaiKey && settings.xaiModel) || (settings.openaiKey && settings.openaiModel)) }));
   app.use('/api', rateLimit({ windowMs: 60_000, limit: 100, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many requests. Please wait a minute.' } }));
   app.use('/api', asyncRoute(async (req, res, next) => {
     const match = /^Bearer (\S+)$/.exec(req.headers.authorization || '');

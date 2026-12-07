@@ -11,7 +11,7 @@ import { type SupabaseClient } from '@supabase/supabase-js';
 
 const servers: Server[] = [];
 afterEach(async () => { await Promise.all(servers.splice(0).map(server => new Promise<void>(resolve => { server.closeAllConnections(); server.close(() => resolve()); }))); });
-const settings: Config = { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'public-key', xaiKey: 'test', xaiModel: 'test-model', clientOrigin: 'http://localhost:5173', port: 0 };
+const settings: Config = { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'public-key', xaiKey: 'test', xaiModel: 'test-model', openaiKey: '', openaiModel: 'gpt-4o', clientOrigin: 'http://localhost:5173', port: 0 };
 async function run(options: Parameters<typeof createApp>[0] = {}) {
   const app = createApp({ settings, ...options });
   const server = app.listen(0, '127.0.0.1');

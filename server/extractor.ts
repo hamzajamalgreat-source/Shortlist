@@ -41,16 +41,23 @@ export function validateEvidence(profile: Profile, source: string): void {
 }
 
 export async function extractProfile(source: string, job: JobInput, settings: Config): Promise<Profile> {
-  if (!settings.xaiKey || !settings.xaiModel) throw new ApiError(503, 'CV extraction is not configured. Add XAI_API_KEY and XAI_MODEL on the server, then retry.');
+  const useOpenAI = Boolean(settings.openaiKey && settings.openaiModel);
+  const useXAI = Boolean(settings.xaiKey && settings.xaiModel);
+  if (!useOpenAI && !useXAI) throw new ApiError(503, 'CV extraction is not configured. Add OPENAI_API_KEY or XAI_API_KEY on the server, then retry.');
+
+  const apiUrl = useOpenAI ? 'https://api.openai.com/v1/chat/completions' : 'https://api.x.ai/v1/chat/completions';
+  const apiKey = useOpenAI ? settings.openaiKey : settings.xaiKey;
+  const model = useOpenAI ? settings.openaiModel : settings.xaiModel;
+
   const { $schema: _unused, ...jsonSchema } = z.toJSONSchema(profileSchema);
   let response: Response;
   try {
-    response = await fetch('https://api.x.ai/v1/chat/completions', {
+    response = await fetch(apiUrl, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${settings.xaiKey}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(65_000),
       body: JSON.stringify({
-        model: settings.xaiModel,
+        model,
         temperature: 0,
         max_tokens: 12_000,
         messages: [
@@ -64,7 +71,6 @@ export async function extractProfile(source: string, job: JobInput, settings: Co
     throw new ApiError(502, 'The extraction service timed out or could not be reached. Your file is saved; retry processing.');
   }
   if (!response.ok) {
-    // Never surface upstream bodies: they may contain document text or account details.
     if (response.status === 401 || response.status === 403) throw new ApiError(503, 'The extraction service rejected its credentials or model access. Check server configuration.');
     if (response.status === 429) throw new ApiError(429, 'The extraction service is busy or its quota is exhausted. Your file is saved; retry later.');
     throw new ApiError(502, 'The extraction service failed. Your file is saved; retry processing.');
