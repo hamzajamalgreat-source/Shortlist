@@ -87,6 +87,14 @@ export function createApp(options: AppOptions = {}) {
     const ranked = (jobs.data || []).flatMap(row => rankCandidates(allCandidates.filter(candidate => candidate.job_id === row.id)));
     res.json({ jobs: (jobs.data || []).map(row => toJob(row as JobRow)), candidates: ranked });
   }));
+  // Extract plain text from an uploaded PDF/DOCX job description file
+  const uploadJd = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_FILE_BYTES, files: 1, fields: 0, parts: 1 } });
+  app.post('/api/jobs/parse-file', uploadJd.single('file'), asyncRoute(async (req, res) => {
+    if (!req.file) throw new ApiError(400, 'Choose a PDF or DOCX file.');
+    const text = await parseDocument(req.file.buffer, req.file.originalname, req.file.mimetype);
+    res.json({ text });
+  }));
+
   app.post('/api/jobs/parse', asyncRoute(async (req, res) => {
     const { text } = z.object({ text: z.string().trim().min(20).max(20000) }).parse(req.body);
     if (!settings.groqKey && !settings.openaiKey && !settings.xaiKey) throw new ApiError(503, 'Job parsing is not configured. Add an extraction API key on the server.');
@@ -94,7 +102,7 @@ export function createApp(options: AppOptions = {}) {
     const apiUrl   = isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : settings.openaiKey ? 'https://api.openai.com/v1/chat/completions' : 'https://api.x.ai/v1/chat/completions';
     const apiKey   = isGroq ? settings.groqKey : settings.openaiKey || settings.xaiKey;
     const model    = isGroq ? settings.groqModel : settings.openaiKey ? settings.openaiModel : settings.xaiModel;
-    const prompt = `Extract a structured job description from the text below. Return ONLY valid JSON matching this exact structure — no markdown, no code fences:
+    const prompt = `Extract a structured job description from the text below. Return ONLY valid JSON matching this exact structure ï¿½ no markdown, no code fences:
 {
   "title": "job title (string)",
   "department": "department name (string, empty if unknown)",
@@ -111,7 +119,7 @@ export function createApp(options: AppOptions = {}) {
   "weights": {"skills":35,"experience":30,"projects":25,"education":10},
   "mandatory": []
 }
-Rules: employment must be exactly one of Full-time/Part-time/Contract/Internship. weights must be 4 integers summing to 100. requiredSkills/preferredSkills/technologies/requiredTasks/preferredTasks are arrays of short strings. mandatory is always empty array — the user will set it. minYears is a number. Do not invent information not present in the text.`;
+Rules: employment must be exactly one of Full-time/Part-time/Contract/Internship. weights must be 4 integers summing to 100. requiredSkills/preferredSkills/technologies/requiredTasks/preferredTasks are arrays of short strings. mandatory is always empty array ï¿½ the user will set it. minYears is a number. Do not invent information not present in the text.`;
     let response: globalThis.Response;
     try {
       response = await fetch(apiUrl, {
