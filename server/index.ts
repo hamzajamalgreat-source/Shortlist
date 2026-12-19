@@ -1,5 +1,5 @@
-import { createApp } from './app.ts';
-import { config } from './config.ts';
+import { createApp } from './src/app.ts';
+import { config } from './src/config/config.ts';
 
 const app = createApp();
 app.listen(config.port, '127.0.0.1', () => {

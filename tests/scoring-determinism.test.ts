@@ -1,6 +1,6 @@
 ﻿import { describe, it, expect } from "vitest";
-import { scoreCandidate, rankCandidates } from "../shared/scoring";
-import type { JobInput, Profile, Candidate } from "../shared/schema";
+import { scoreCandidate, rankCandidates } from "../shared/scoring/scoring";
+import type { JobInput, Profile, Candidate } from "../shared/types/schema";
 
 // ─── JOB ───────────────────────────────────────────────────────────────────
 const job: JobInput = {

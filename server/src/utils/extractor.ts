@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { profileSchema, type JobInput, type Profile } from '../shared/schema.ts';
-import { normalizeSkill, TECHNOLOGY_ALIASES } from '../shared/scoring.ts';
-import { ApiError, type Config } from './config.ts';
+import { profileSchema, type JobInput, type Profile } from '../../../shared/types/schema.ts';
+import { normalizeSkill, TECHNOLOGY_ALIASES } from '../../../shared/scoring/scoring.ts';
+import { ApiError, type Config } from '../config/config.ts';
 
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -115,7 +115,7 @@ export async function extractProfile(source: string, job: JobInput, settings: Co
       throw new ApiError(502, 'The extraction service timed out or could not be reached. Your file is saved; retry processing.');
     }
     if (response.status === 429 && attempt < maxAttempts) {
-      // Rate limited — wait with exponential backoff then retry automatically.
+      // Rate limited ï¿½ wait with exponential backoff then retry automatically.
       const wait = attempt * 15_000; // 15s, 30s, 45s
       await delay(wait);
       continue;

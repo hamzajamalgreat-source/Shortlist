@@ -14,11 +14,11 @@ import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { extname, resolve } from 'node:path';
 import { z } from 'zod';
-import { jobInputSchema, profileSchema, type Candidate, type Job, type JobInput } from '../shared/schema.ts';
-import { rankCandidates, scoreCandidate } from '../shared/scoring.ts';
-import { ApiError, BUCKET, MAX_FILE_BYTES, config, type Config } from './config.ts';
-import { documentFilename, parseDocument, validateDocument } from './parser.ts';
-import { extractProfile, validateEvidence } from './extractor.ts';
+import { jobInputSchema, profileSchema, type Candidate, type Job, type JobInput } from '../../shared/types/schema.ts';
+import { rankCandidates, scoreCandidate } from '../../shared/scoring/scoring.ts';
+import { ApiError, BUCKET, MAX_FILE_BYTES, config, type Config } from './config/config.ts';
+import { documentFilename, parseDocument, validateDocument } from './utils/parser.ts';
+import { extractProfile, validateEvidence } from './utils/extractor.ts';
 
 // ─────────────────────────────────────────────────────────
 // TYPES AND HELPERS
@@ -75,7 +75,7 @@ export function createApp(options: AppOptions = {}) {
   // What it is: Frequently asked questions endpoint
   // What it does: Return essential FAQ questions and answers from faq.json
   // ─────────────────────────────────────────────────────────
-  const faqPath = resolve(process.cwd(), 'server/faq.json');
+  const faqPath = resolve(process.cwd(), 'server/src/data/faq.json');
   let faqs: { id: string; question: string; answer: string }[] = [];
   try {
     const faqContent = readFileSync(faqPath, 'utf-8');

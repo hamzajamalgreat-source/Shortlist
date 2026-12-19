@@ -1,5 +1,5 @@
-import type { Candidate, JobInput, Profile, Score } from './schema';
-import { jobInputSchema, profileSchema } from './schema';
+import type { Candidate, JobInput, Profile, Score } from '../types/schema';
+import { jobInputSchema, profileSchema } from '../types/schema';
 
 export const RULE_VERSION = '1.0.0';
 export const ALIASES_VERSION = '1.0.0';

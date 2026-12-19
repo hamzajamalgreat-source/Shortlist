@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { csvCell } from './api';
-import { sampleCandidates, sampleJob } from './demo';
-import { jobInputSchema, profileSchema } from '../../shared/schema';
+import { csvCell } from '../utils/api';
+import { sampleCandidates, sampleJob } from '../utils/demo';
+import { jobInputSchema, profileSchema } from '../../../shared/types/schema';
 describe('CSV export safety', () => {
     it('quotes commas, quotes, and newlines without losing their content', () => {
         expect(csvCell('Alice, "Engineer"\nRemote')).toBe('"Alice, ""Engineer""\nRemote"');

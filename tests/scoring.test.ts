@@ -1,6 +1,6 @@
 import { describe,it,expect } from 'vitest';
-import { scoreCandidate,rankCandidates,relevantYears } from '../shared/scoring';
-import { jobInputSchema,profileSchema,type JobInput,type Profile,type Candidate } from '../shared/schema';
+import { scoreCandidate,rankCandidates,relevantYears } from '../shared/scoring/scoring';
+import { jobInputSchema,profileSchema,type JobInput,type Profile,type Candidate } from '../shared/types/schema';
 const job:JobInput={title:'Frontend Engineer',department:'Engineering',location:'Remote',employment:'Full-time',description:'Build accessible React applications.',requiredSkills:['React','TypeScript'],preferredSkills:['Testing'],minYears:2,educationRequirement:'Bachelors in CS',technologies:['React','Node.js'],requiredTasks:['Build accessible applications'],preferredTasks:['Testing'],weights:{skills:40,experience:25,projects:25,education:10},mandatory:[{id:'react',type:'skill',value:'React'}]};
 const profile:Profile={schemaVersion:'1.0',name:'Sample Candidate',headline:'Engineer',skills:[{name:'React.js',evidence:'React.js'},{name:'TypeScript',evidence:'TypeScript'}],experience:[{company:'Example',start:'2022-01',end:'2024-01',relevant:true,evidence:'2022 to 2024'}],education:{relation:'meets',qualification:'Bachelors in CS',evidence:'Bachelors in CS'},projects:[{name:'Dashboard',technologies:['React','nodejs'],technologyEvidence:'React and nodejs',requiredTaskEvidence:'Built accessible applications',preferredTaskEvidence:'',roleEvidence:'I led development',detailEvidence:'Reduced load time by 30%',description:'Built a dashboard'}],warnings:[]};
 describe('repeatable scoring contract',()=>{

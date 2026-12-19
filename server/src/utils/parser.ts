@@ -1,7 +1,7 @@
 import { extname } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import mammoth from 'mammoth';
-import { ApiError, MAX_FILE_BYTES, MAX_TEXT_CHARS } from './config.ts';
+import { ApiError, MAX_FILE_BYTES, MAX_TEXT_CHARS } from '../config/config.ts';
 
 export function documentFilename(filename: string, kind: 'pdf' | 'docx'): string {
   const safe = filename.replace(/[\\/\u0000-\u001f]/g, '_');

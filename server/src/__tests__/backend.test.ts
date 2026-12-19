@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type Server } from 'node:http';
 import { type AddressInfo } from 'node:net';
 import { deflateRawSync } from 'node:zlib';
-import { createApp } from './app.ts';
-import { documentFilename, validateDocument, parseDocument } from './parser.ts';
-import { validateEvidence } from './extractor.ts';
-import { type Config } from './config.ts';
-import { type Candidate, type JobInput, type Profile } from '../shared/schema.ts';
+import { createApp } from '../app.ts';
+import { documentFilename, validateDocument, parseDocument } from '../utils/parser.ts';
+import { validateEvidence } from '../utils/extractor.ts';
+import { type Config } from '../config/config.ts';
+import { type Candidate, type JobInput, type Profile } from '../../../shared/types/schema.ts';
 import { type SupabaseClient } from '@supabase/supabase-js';
 
 const servers: Server[] = [];

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FileText, LoaderCircle, Plus, Sparkles, Upload } from 'lucide-react';
-import { jobInputSchema, type JobInput, type Weights } from '../../shared/schema';
-import { api } from './api';
+import { jobInputSchema, type JobInput, type Weights } from '../../../shared/types/schema';
+import { api } from '../utils/api';
 
 const errorMessage = (e: unknown) => e instanceof Error ? e.message : 'Something went wrong. Please retry.';
 
