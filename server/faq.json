@@ -1,0 +1,27 @@
+[
+  {
+    "id": "1",
+    "question": "How is the fit score calculated?",
+    "answer": "The fit score is a weighted combination of four categories: skills (35%), experience (30%), projects (25%), and education (10%). Each category scores from 0 to 100. The weights you set determine the final score. For example, if skills is 35%, that category contributes up to 35 points to the final score."
+  },
+  {
+    "id": "2",
+    "question": "What are mandatory requirements?",
+    "answer": "Mandatory requirements are criteria that candidates must meet to be shortlisted. For example, you might require '5 years relevant experience' or 'Python skill'. Missing mandatory requirements flag candidates for review and prevent them from being automatically shortlisted."
+  },
+  {
+    "id": "3",
+    "question": "How do I upload and process CVs?",
+    "answer": "Click 'Upload CVs' and select your PDF or DOCX files (up to 10 at a time, 4 MB each). The system will upload and automatically process them, extracting profile information and calculating fit scores. You can review the extracted data and make corrections if needed."
+  },
+  {
+    "id": "4",
+    "question": "Can I edit extracted CV information?",
+    "answer": "Yes. Open any candidate's profile and click 'Correct profile'. You can edit the structured data (skills, experience, education, projects). Any evidence quotes you provide must exist in the original CV text. Corrections recalculate the fit score automatically."
+  },
+  {
+    "id": "5",
+    "question": "How is my candidate data protected?",
+    "answer": "Your workspace is private to your account. All CVs are stored securely in Supabase storage. When processing, CV text is sent to your configured AI service (Grok, OpenAI, or XAI) for extraction. No data is shared beyond your configured services."
+  }
+]

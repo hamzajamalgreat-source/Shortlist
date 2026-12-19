@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BarChart3, BriefcaseBusiness, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, FileCheck2, FileText, FolderOpen, LayoutDashboard, Leaf, LoaderCircle, LogOut, Menu, Plus, RefreshCw, Search, ShieldCheck, SlidersHorizontal, Sparkles, Upload, Users, X, TriangleAlert, Eye, Pencil, ExternalLink, Ban } from 'lucide-react';
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BarChart3, BriefcaseBusiness, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronRight, FileCheck2, FileText, FolderOpen, LayoutDashboard, Leaf, LoaderCircle, LogOut, Menu, Plus, RefreshCw, Search, ShieldCheck, SlidersHorizontal, Sparkles, Upload, Users, X, TriangleAlert, Eye, Pencil, ExternalLink, Ban } from 'lucide-react';
 import { jobInputSchema, profileSchema, type Candidate, type Job, type JobInput, type Profile, type WorkspaceData, type Weights } from '../../shared/schema';
 import { rankCandidates, scoreCandidate } from '../../shared/scoring';
 import { api, configurationError, downloadCsv, isDemo, supabase } from './api';
 import { loadDemo, sampleCandidates, saveDemo, seedDemo } from './demo';
 import { JobDialog } from './JobDialog';
-import { FAQ } from './FAQ';
-type View = 'overview' | 'candidates' | 'criteria' | 'faq';
+import { FAQButton } from './FAQButton';
+type View = 'overview' | 'candidates' | 'criteria';
 type Filter = 'All candidates' | 'Shortlist' | 'Needs review' | 'Not eligible' | 'Failed' | 'Excluded';
 const filters: Filter[] = ['All candidates', 'Shortlist', 'Needs review', 'Not eligible', 'Failed', 'Excluded'];
 const empty: WorkspaceData = { jobs: [], candidates: [] };

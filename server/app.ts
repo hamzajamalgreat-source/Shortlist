@@ -10,8 +10,9 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
-import { extname, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
+import { extname, resolve } from 'node:path';
 import { z } from 'zod';
 import { jobInputSchema, profileSchema, type Candidate, type Job, type JobInput } from '../shared/schema.ts';
 import { rankCandidates, scoreCandidate } from '../shared/scoring.ts';
@@ -72,22 +73,16 @@ export function createApp(options: AppOptions = {}) {
   // ─────────────────────────────────────────────────────────
   // ROUTE - FAQ
   // What it is: Frequently asked questions endpoint
-  // What it does: Return a static list of FAQ objects with questions and answers
+  // What it does: Return essential FAQ questions and answers from faq.json
   // ─────────────────────────────────────────────────────────
-  const faqs = [
-    { id: '1', question: 'What is the purpose of CV screening?', answer: 'CV screening helps you review candidates systematically by extracting key information from CVs and scoring them against your job criteria. This saves time and ensures consistent evaluation based on the requirements that matter most.' },
-    { id: '2', question: 'How do I create a new job opening?', answer: 'Click "New job" in the workspace. You can either fill in the job details manually or upload a job description PDF/DOCX file for the system to extract and suggest values. Set your required skills, experience level, and scoring weights.' },
-    { id: '3', question: 'What file formats do you support?', answer: 'We support text-readable PDF and DOCX files up to 4 MB each. Scanned PDFs or image-only documents are not supported as they require OCR. Make sure your CV files have selectable text.' },
-    { id: '4', question: 'How is the fit score calculated?', answer: 'The fit score is a weighted combination of four categories: skills, experience, projects, and education. Each category scores from 0 to 100. The weights you set determine the final score. For example, if skills is 35%, that category contributes up to 35 points to the final score.' },
-    { id: '5', question: 'What are mandatory requirements?', answer: 'Mandatory requirements are criteria that candidates must meet to be shortlisted. For example, you might require "5 years relevant experience" or "Python skill". Missing mandatory requirements flag candidates for review and prevent them from being automatically shortlisted.' },
-    { id: '6', question: 'How do I upload and process candidate CVs?', answer: 'Click "Upload CVs" and select your PDF or DOCX files (up to 10 at a time, 4 MB each). The system will upload and automatically process them, extracting profile information and calculating fit scores. You can review the extracted data and make corrections.' },
-    { id: '7', question: 'Can I edit extracted CV information?', answer: 'Yes. Open any candidate\'s profile and click "Correct profile". You can edit the structured data (skills, experience, education, projects). Any evidence quotes you provide must exist in the original CV text. Corrections recalculate the fit score automatically.' },
-    { id: '8', question: 'What does the review status mean?', answer: 'Review status tracks your inspection of a candidate. Options are: Unreviewed (not yet assessed), Reviewed (you have made a decision), and Excluded (removed from consideration). Your review status is independent of the fit score or eligibility.' },
-    { id: '9', question: 'How do I shortlist candidates?', answer: 'The "Shortlist" view shows candidates who have a "Shortlist ready" status (they scored eligible and you haven\'t excluded them). You can filter, search, and export these candidates as CSV. Use the review status to mark which candidates you\'ve assessed.' },
-    { id: '10', question: 'Can I export candidate data?', answer: 'Yes. When you have eligible candidates shortlisted, you\'ll see an "Export shortlist" button. This downloads a CSV file with candidate names, scores, component breakdowns, and review statuses. You can use this data in your hiring workflow.' },
-    { id: '11', question: 'What if CV processing fails?', answer: 'If processing fails, the candidate will show a "Failed" status with an error message. Common reasons include unreadable PDF, corrupted file, or service timeouts. You can retry processing, and the CV file remains saved. If it fails repeatedly, try uploading again.' },
-    { id: '12', question: 'How is my candidate data protected?', answer: 'Your workspace is private to your account. All CVs are stored securely in Supabase storage. When processing, CV text is sent to your configured AI service (Grok, OpenAI, or XAI) for extraction. No data is shared beyond your configured services.' },
-  ];
+  const faqPath = resolve(process.cwd(), 'server/faq.json');
+  let faqs: { id: string; question: string; answer: string }[] = [];
+  try {
+    const faqContent = readFileSync(faqPath, 'utf-8');
+    faqs = JSON.parse(faqContent);
+  } catch (e) {
+    console.warn('FAQ data could not be loaded from faq.json');
+  }
 
   app.get('/api/faq', (_req, res) => res.json(faqs));
   // ─────────────────────────────────────────────────────────
