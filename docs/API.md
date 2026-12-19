@@ -1,27 +1,16 @@
-# API Documentation
+# API Endpoints
 
-This document describes all available API endpoints for the Shortlist application.
+All API endpoints are prefixed with `/api`. Authentication is required for most endpoints using Bearer token auth (Supabase JWT).
 
-## Base URL
+## Health & Configuration
 
-```
-http://localhost:3001/api
-```
+### GET `/api/health`
 
-## Authentication
+Returns server configuration status.
 
-Most endpoints (except `/health` and `/faq`) require a Bearer token in the `Authorization` header:
+**Authentication**: Not required
 
-```
-Authorization: Bearer <SUPABASE_JWT_TOKEN>
-```
-
-## Public Endpoints
-
-### GET /health
-Check server configuration and feature availability.
-
-**Response:**
+**Response** (200):
 ```json
 {
   "configured": true,
@@ -29,35 +18,46 @@ Check server configuration and feature availability.
 }
 ```
 
-### GET /faq
-Retrieve frequently asked questions.
+- `configured`: Supabase is properly set up (URL and key present)
+- `extractorConfigured`: CV extraction service is available (Groq, OpenAI, or XAI API key configured)
 
-**Response:**
+## FAQ
+
+### GET `/api/faq`
+
+Returns frequently asked questions and answers.
+
+**Authentication**: Not required (but recommended for rate limiting consistency)
+
+**Response** (200):
 ```json
 [
   {
     "id": "1",
     "question": "How is the fit score calculated?",
-    "answer": "The fit score is a weighted combination..."
+    "answer": "The fit score is a weighted combination of four categories: skills (35%), experience (30%), projects (25%), and education (10%)..."
   }
 ]
 ```
 
-## Authenticated Endpoints
+**Data**: Loaded from `server/src/data/faq.json` at server startup. Contains 4-5 essential questions and answers.
 
-### Workspace
+## Workspace
 
-#### GET /workspace
-Get all jobs and candidates for the authenticated user.
+### GET `/api/workspace`
 
-**Response:**
+Returns all jobs and candidates for the authenticated user.
+
+**Authentication**: Required (Bearer token)
+
+**Response** (200):
 ```json
 {
   "jobs": [
     {
       "id": "uuid",
-      "owner_id": "user_id",
-      "created_at": "2026-11-12T10:00:00Z",
+      "owner_id": "user-uuid",
+      "created_at": "2026-11-19T...",
       "title": "Senior Frontend Developer",
       "department": "Engineering",
       "location": "Remote",
@@ -67,153 +67,295 @@ Get all jobs and candidates for the authenticated user.
       "preferredSkills": ["Next.js"],
       "minYears": 3,
       "educationRequirement": "Bachelor in CS",
-      "technologies": ["React"],
-      "requiredTasks": ["Build web interfaces"],
-      "preferredTasks": ["Maintain design systems"],
+      "technologies": ["React", "TypeScript"],
+      "requiredTasks": ["Build UI components"],
+      "preferredTasks": ["Maintain design system"],
       "weights": { "skills": 40, "experience": 25, "projects": 25, "education": 10 },
-      "mandatory": []
+      "mandatory": [
+        { "id": "uuid", "type": "skill", "value": "React" },
+        { "id": "uuid", "type": "experience", "value": 3 }
+      ]
     }
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "id": "uuid",
+      "owner_id": "user-uuid",
+      "job_id": "uuid",
+      "filename": "alice-smith.pdf",
+      "storage_path": "user-id/job-id/file-id.pdf",
+      "created_at": "2026-11-19T...",
+      "updated_at": "2026-11-19T...",
+      "status": "Scored",
+      "source_text": "Alice Smith...",
+      "profile": { "name": "Alice Smith", ... },
+      "score": { "final": 95, "eligibility": "Eligible", ... },
+      "eligibility": "Eligible",
+      "review_status": "Unreviewed",
+      "error": null,
+      "rank": 1
+    }
+  ]
 }
 ```
 
-### Jobs
+**Errors**:
+- 401: User not authenticated
+- 503: Supabase not configured on server
+- 500: Database error
 
-#### POST /jobs/parse
-Parse a job description from plain text using AI.
+## Jobs
 
-**Request:**
+### POST `/api/jobs`
+
+Create a new job opening.
+
+**Authentication**: Required
+
+**Request Body**:
 ```json
 {
-  "text": "Job description text..."
-}
-```
-
-**Response:** Structured JobInput object
-
-#### POST /jobs/parse-file
-Parse a job description from PDF/DOCX.
-
-**Request:** Multipart form with `file` field
-
-**Response:**
-```json
-{
-  "text": "Extracted text from document"
-}
-```
-
-#### POST /jobs
-Create a new job.
-
-**Request:**
-```json
-{
-  "title": "Senior Frontend Developer",
+  "title": "Frontend Engineer",
   "department": "Engineering",
   "location": "Remote",
   "employment": "Full-time",
   "description": "...",
   "requiredSkills": ["React"],
   "preferredSkills": [],
-  "minYears": 3,
-  "educationRequirement": "",
-  "technologies": ["React"],
-  "requiredTasks": [],
+  "minYears": 2,
+  "educationRequirement": "Bachelor",
+  "technologies": ["React", "TypeScript"],
+  "requiredTasks": ["Build UI"],
   "preferredTasks": [],
   "weights": { "skills": 40, "experience": 25, "projects": 25, "education": 10 },
   "mandatory": []
 }
 ```
 
-**Response:** Created Job object with id and created_at
+**Response** (201): Job object (see workspace response)
 
-#### DELETE /jobs/:id
-Delete a job and all associated candidates.
+**Errors**:
+- 400: Invalid job data
+- 401: Not authenticated
+- 500: Database error
 
-**Response:**
+### DELETE `/api/jobs/:id`
+
+Delete a job and all associated candidates' files.
+
+**Authentication**: Required
+
+**Response** (200):
 ```json
 {
   "deleted": true
 }
 ```
 
-### Candidates
+**Errors**:
+- 404: Job not found or not owned by user
+- 500: Database error
 
-#### POST /jobs/:jobId/candidates
-Upload a CV (PDF or DOCX).
+### POST `/api/jobs/parse-file`
 
-**Request:** Multipart form with `file` field
+Extract text from an uploaded job description file (PDF or DOCX).
 
-**Response:** Created Candidate object
+**Authentication**: Not strictly required but rate-limited
 
-#### POST /candidates/:id/process
-Extract candidate profile from uploaded CV and calculate fit score.
+**Request**: Form data with file field (single PDF/DOCX, max 4 MB)
 
-**Response:** Updated Candidate object with profile and score
+**Response** (200):
+```json
+{
+  "text": "Senior Frontend Engineer role..."
+}
+```
 
-#### PATCH /candidates/:id
+**Errors**:
+- 400: No file provided or file too large
+- 500: File parsing failed
+
+### POST `/api/jobs/parse`
+
+Parse job description text with AI to extract structured job criteria.
+
+**Authentication**: Not strictly required
+
+**Request Body**:
+```json
+{
+  "text": "We are hiring a Senior Frontend Engineer..."
+}
+```
+
+**Response** (200): Job criteria object (same structure as POST `/api/jobs`)
+
+**Errors**:
+- 400: Text too short (<20 chars) or too long (>20k chars)
+- 422: AI response could not be parsed or validated
+- 429: Parsing service rate limited
+- 502: Parsing service unavailable
+- 503: No extraction service configured
+
+## Candidates
+
+### POST `/api/jobs/:id/candidates`
+
+Upload a candidate CV file (PDF or DOCX).
+
+**Authentication**: Required
+
+**Request**: Form data with single file field (max 4 MB)
+
+**Response** (201):
+```json
+{
+  "id": "uuid",
+  "owner_id": "user-uuid",
+  "job_id": "job-uuid",
+  "filename": "alice-smith.pdf",
+  "storage_path": "user-id/job-id/file-id.pdf",
+  "created_at": "2026-11-19T...",
+  "status": "Uploaded",
+  "profile": null,
+  "score": null,
+  "eligibility": "Needs Review",
+  "review_status": "Unreviewed",
+  "error": null
+}
+```
+
+**Errors**:
+- 400: No file or invalid file type
+- 404: Job not found
+- 500: File storage or database error
+
+### POST `/api/candidates/:id/process`
+
+Extract profile from CV and calculate fit score.
+
+**Authentication**: Required
+
+**Rate Limiting**: 10 requests per minute per IP
+
+**Response** (200): Candidate object with populated profile and score
+
+**Process**:
+1. Locks candidate as "Extracting" (prevents concurrent processing)
+2. Downloads CV from storage
+3. Extracts text from PDF/DOCX
+4. Sends text to AI service for profile extraction
+5. Validates evidence quotes exist in source text
+6. Calculates fit score against job criteria
+7. Saves result or error message
+
+**Errors**:
+- 409: Candidate already processing (wait 5 minutes to retry stalled process)
+- 503: No extraction service configured
+- 502: AI service unavailable
+- 500: Processing error (candidate saved with error message)
+
+### PATCH `/api/candidates/:id`
+
 Update candidate profile or review status.
 
-**Request:**
+**Authentication**: Required
+
+**Request Body** (at least one required):
 ```json
 {
   "profile": {
     "schemaVersion": "1.0",
-    "name": "John Doe",
-    "headline": "Senior Developer",
-    "skills": [
-      {
-        "name": "React",
-        "evidence": "Led React development..."
-      }
-    ],
-    "experience": [],
-    "education": {
-      "relation": "meets",
-      "qualification": "BS Computer Science",
-      "evidence": "..."
-    },
-    "projects": [],
-    "warnings": []
-  }
-}
-```
-
-Or:
-
-```json
-{
+    "name": "Alice Smith",
+    "skills": [{"name": "React", "evidence": "..."}],
+    ...
+  },
   "review_status": "Reviewed"
 }
 ```
 
-**Response:** Updated Candidate object
+**Response** (200): Updated candidate object
 
-#### DELETE /candidates/:id
-Delete a candidate and their CV file.
+**Errors**:
+- 400: Invalid profile data or missing profile/review_status
+- 409: Candidate still processing
+- 500: Database error
 
-**Response:**
+### DELETE `/api/candidates/:id`
+
+Delete a candidate and their uploaded CV file.
+
+**Authentication**: Required
+
+**Response** (200):
 ```json
 {
   "deleted": true
 }
 ```
 
-#### GET /candidates/:id/file
-Get a signed download URL for a candidate's CV.
+**Errors**:
+- 404: Candidate not found
+- 500: Database error
 
-**Response:**
+### GET `/api/candidates/:id/file`
+
+Get a temporary signed URL to download candidate's CV file.
+
+**Authentication**: Required
+
+**Response** (200):
 ```json
 {
   "url": "https://..."
 }
 ```
 
-## Error Responses
+**URL Validity**: 60 seconds
 
-All errors follow this format:
+**Errors**:
+- 404: Candidate not found
+- 500: Could not create signed URL
+
+## Authentication
+
+### Bearer Token Format
+
+All authenticated endpoints expect an `Authorization` header:
+
+```
+Authorization: Bearer <jwt_token>
+```
+
+Tokens are Supabase JWT tokens obtained through Supabase authentication. The token is validated on the server against Supabase's public key.
+
+### Error Responses
+
+Authentication errors return 401:
+```json
+{
+  "error": "Sign in to access this workspace."
+}
+```
+
+or
+
+```json
+{
+  "error": "Your sign-in has expired. Sign in again."
+}
+```
+
+## Rate Limiting
+
+- Global: 100 requests per minute per IP
+- Processing: 10 processing requests per minute per IP
+
+Exceeding limits returns 429 with message: "Too many requests. Please wait a minute."
+
+## Error Handling
+
+All errors follow a consistent format:
 
 ```json
 {
@@ -222,24 +364,14 @@ All errors follow this format:
 ```
 
 Common status codes:
-- `400` - Bad request (validation error)
-- `401` - Unauthorized (missing or invalid token)
-- `404` - Not found
-- `409` - Conflict (e.g., duplicate processing)
-- `422` - Unprocessable entity (validation error)
-- `429` - Rate limit exceeded
-- `500` - Server error
-- `503` - Service unavailable (dependency not configured)
-
-## Rate Limiting
-
-- **Global:** 100 requests per minute per IP
-- **CV Processing:** 10 requests per minute per user
-- **Job Parsing:** Subject to external API limits (Groq, OpenAI, XAI)
-
-## File Upload Limits
-
-- Maximum file size: 4 MB
-- Supported formats: PDF, DOCX
-- Maximum PDF pages: 30
-
+- 200: Success
+- 201: Resource created
+- 400: Bad request (validation error)
+- 401: Unauthorized (auth required or expired)
+- 404: Resource not found
+- 409: Conflict (e.g., resource already processing)
+- 422: Unprocessable entity (validation failed after submission)
+- 429: Too many requests (rate limited)
+- 500: Internal server error
+- 502: Bad gateway (external service error)
+- 503: Service unavailable (not configured)

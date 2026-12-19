@@ -1,24 +1,28 @@
 # Setup Guide
 
-This guide explains how to set up the Shortlist project for development and deployment.
+This guide walks through setting up the Shortlist project locally and in production.
 
 ## Prerequisites
 
-- **Node.js:** >=22.13.0
-- **npm:** Latest version
-- **Git:** For version control
+- Node.js 18+ 
+- npm 9+ or yarn
+- Git
+- (Optional) Supabase account for database and auth
+- (Optional) API key for CV extraction (Groq, OpenAI, or XAI)
 
-## Development Setup
+## Local Development
 
-### 1. Install Dependencies
+### 1. Clone and Install
 
 ```bash
+git clone <repository>
+cd shortlist
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. Environment Variables
 
-Create a `.env` file in the project root (copy from `.env.example`):
+Create a `.env` file in the project root:
 
 ```bash
 cp .env.example .env
@@ -26,233 +30,321 @@ cp .env.example .env
 
 Edit `.env` and configure:
 
-```
-# Supabase (optional, enables persistent storage)
+```env
+# Supabase (optional for demo mode, required for production)
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your_key_here
+SUPABASE_ANON_KEY=your-anon-key
 
-# CV Extraction (choose one)
-# Option 1: Groq (fastest, free tier available)
-GROQ_API_KEY=your_key_here
+# CV Extraction Service (choose one)
+GROQ_API_KEY=your-groq-key
 GROQ_MODEL=openai/gpt-oss-120b
 
-# Option 2: OpenAI
-OPENAI_API_KEY=your_key_here
+# or
+
+OPENAI_API_KEY=your-openai-key
 OPENAI_MODEL=gpt-4o
 
-# Option 3: XAI (Grok)
-XAI_API_KEY=your_key_here
+# or
+
+XAI_API_KEY=your-xai-key
 XAI_MODEL=grok-2-latest
 
-# Server Configuration
-PORT=3001
+# Optional
 CLIENT_ORIGIN=http://localhost:5173
+PORT=3001
 ```
 
-### 3. Run Development Server
+**Note**: If `SUPABASE_URL` and `SUPABASE_ANON_KEY` are not set, the app runs in demo mode (in-browser storage, no authentication).
 
-Start both the client and server in development mode:
+### 3. Run Dev Server
 
 ```bash
 npm run dev
 ```
 
-This command:
-- Starts Vite dev server on `http://localhost:5173`
-- Starts Express server on `http://localhost:3001`
-- Watches for file changes
+This starts:
+- **Frontend**: Vite dev server on http://localhost:5173
+- **Backend**: Express server on http://localhost:3001
 
-Client development features:
-- Hot module replacement (HMR)
-- Fast refresh
-- Source maps
+The frontend auto-reloads on file changes. The backend requires a restart for code changes.
 
-Server development features:
-- Auto-reload on file changes
-- TypeScript compilation
-- Full debugging support
+### 4. Run Tests
 
-### 4. Access the Application
+```bash
+# All tests
+npm test
 
-- **Frontend:** http://localhost:5173
-- **API:** http://localhost:3001/api
-- **Health Check:** http://localhost:3001/api/health
-- **FAQ:** http://localhost:3001/api/faq
+# Watch mode (re-run on file changes)
+npm run test:watch
 
-## Build & Production
+# Specific test file
+npm test -- scoring.test.ts
+```
 
-### Build for Production
+**Test Files**:
+- `client/src/__tests__/frontend.test.ts` — CSV export, demo fixtures
+- `server/src/__tests__/backend.test.ts` — API endpoints, auth, file uploads
+- `tests/scoring.test.ts` — Scoring algorithm contract tests
+- `tests/scoring-determinism.test.ts` — 10-candidate determinism benchmark
+
+All 52 tests should pass: `npm test` → "52 passed (52)"
+
+### 5. Build for Production
 
 ```bash
 npm run build
 ```
 
-This:
-- Runs TypeScript type checking
-- Builds the client with Vite
-- Output: `dist/` directory with static files and index.html
+Outputs:
+- `dist/` — Compiled client assets (HTML, CSS, JavaScript)
+- Server TypeScript compiles in-place to Node.js compatible code
 
-### Run Production Server
+Verify build:
+```bash
+npm run build:check  # Type check only
+```
+
+## Supabase Setup (Optional but Recommended)
+
+### Create Project
+
+1. Go to [supabase.com](https://supabase.com) and sign up
+2. Create a new project
+3. Copy the project URL and anon key into `.env`
+
+### Initialize Database
+
+Run migrations to create tables:
 
 ```bash
-npm start
+# Using Supabase CLI (if installed)
+npx supabase db push
+
+# Or manually run SQL in Supabase dashboard (SQL Editor):
+-- See schema at the bottom of this guide
 ```
 
-The server:
-- Serves the built client from `dist/`
-- Runs API endpoints
-- Uses environment variables from `.env`
-
-## Testing
-
-### Run All Tests
+### Create Authentication User
 
 ```bash
-npm test
+# In Supabase dashboard:
+# 1. Go to Authentication > Users
+# 2. Click "Add user" (or "Create new user")
+# 3. Set email and password
+# 4. Copy the user ID
 ```
 
-Runs:
-- Component tests (frontend)
-- Integration tests (backend)
-- Scoring algorithm tests
-- Determinism validation
-
-### Run Tests in Watch Mode
-
-Tests run once per commit in the main workflow. For development:
-
-```bash
-npx vitest run
-```
-
-## Project Structure
-
-After setup, your project should look like:
-
-```
-shortlist/
-├── client/src/              # React frontend
-├── server/src/              # Express backend
-├── shared/                  # Shared types & logic
-├── tests/                   # Integration tests
-├── docs/                    # Documentation
-├── dist/                    # Built output (after npm run build)
-├── node_modules/            # Dependencies
-├── package.json
-├── tsconfig.json
-├── .env                     # Your configuration (not in git)
-└── .env.example             # Template
-```
-
-## Configuration Details
-
-### Supabase Setup (Optional)
-
-For persistent storage and authentication:
-
-1. Create a Supabase project at https://supabase.com
-2. Set up database tables (see migration files)
-3. Set up storage bucket for CVs named `cvs`
-4. Configure RLS policies
-5. Add your `SUPABASE_URL` and `SUPABASE_ANON_KEY` to `.env`
-
-Without Supabase:
-- Use demo mode (browser localStorage)
-- No persistent storage
-- API endpoints require auth but will fail gracefully
-
-### CV Extraction Service
-
-Choose one extraction service. Recommended priority:
-
-1. **Groq** (Free, fast, no credit card required)
-   - Sign up: https://console.groq.com
-   - Get API key
-   - Set `GROQ_API_KEY`
-
-2. **OpenAI** (Paid, reliable)
-   - Sign up: https://platform.openai.com
-   - Set up billing
-   - Set `OPENAI_API_KEY`
-
-3. **XAI** (Paid, Grok model)
-   - Sign up: https://console.x.ai
-   - Set `XAI_API_KEY`
-
-## Troubleshooting
-
-### Client won't start
-- Check Node version: `node --version` (should be >=22.13.0)
-- Clear node_modules: `rm -rf node_modules && npm install`
-- Clear Vite cache: `rm -rf .vite`
-
-### Server won't start
-- Check port 3001 is available
-- Check environment variables are loaded
-- Check database connection (if using Supabase)
-
-### Tests fail
-- Ensure dependencies are installed: `npm install`
-- Check Node version
-- Run tests with verbose output: `npx vitest run --reporter=verbose`
-
-### API returns 503 "not configured"
-- Check `.env` file has required keys
-- Restart server after changing `.env`
-- Run `npm run dev` to pick up new env vars
-
-### CV extraction fails
-- Check extraction service API key is valid
-- Check rate limits haven't been exceeded
-- Try a simpler CV file
-- Check CV file format (PDF or DOCX only)
-
-## Common Commands
-
-```bash
-# Development
-npm run dev              # Start dev server
-npm run dev:server      # Start server only
-npm run dev:client      # Start client only
-
-# Build & Run
-npm run build           # Build for production
-npm start              # Run production server
-
-# Quality
-npm run typecheck      # Run TypeScript check
-npm test               # Run all tests
-
-# Utilities
-npm run build         # Full production build
-```
+Then in your app, sign in with that email/password.
 
 ## Deployment
 
-### Deploy to Vercel (Frontend + Backend)
+### Vercel (Recommended for Full-Stack)
 
 1. Push to GitHub
-2. Connect repository to Vercel
-3. Configure environment variables in Vercel dashboard
-4. Deploy
+2. Connect repo to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy (automatic on push)
 
-### Deploy to Other Platforms
+The `/api/[...path].ts` file routes API requests to the Express app.
 
-Since this is a monorepo with separate client and server:
+### Docker
 
-**Client:** Any static hosting (Netlify, GitHub Pages, etc.)
-**Server:** Any Node.js host (Heroku, Railway, Render, etc.)
+```bash
+docker build -t shortlist .
+docker run -p 3001:3001 --env-file .env shortlist
+```
 
-Split the deployment:
-- Build client: `npm run build`
-- Deploy `dist/` as static files
-- Deploy server separately with environment variables
+Dockerfile should:
+1. Install Node.js
+2. Copy project
+3. Run `npm install`
+4. Run `npm run build`
+5. Expose port 3001
+6. Start with `node server/index.ts`
 
-## Support
+### Environment Variables (Production)
 
-For issues or questions:
-1. Check documentation in `/docs`
-2. Review project structure
-3. Check `.env.example` for configuration
-4. Run tests to verify setup
+Always set:
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+- One of: `GROQ_API_KEY`, `OPENAI_API_KEY`, or `XAI_API_KEY`
+- `CLIENT_ORIGIN` to your frontend domain
+- `PORT` (default 3001)
 
+Do NOT commit `.env` to git. Use your platform's secret management (Vercel Secrets, etc.).
+
+## Troubleshooting
+
+### "Supabase is not configured"
+
+The backend is running but Supabase credentials are missing.
+
+**Fix**: Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to `.env` and restart dev server.
+
+### "No extraction key configured"
+
+CV extraction service is not set up.
+
+**Fix**: Add one of `GROQ_API_KEY`, `OPENAI_API_KEY`, or `XAI_API_KEY` and restart.
+
+### Tests fail with "Cannot find module"
+
+Import paths may be broken after file reorganization.
+
+**Fix**:
+```bash
+# Clear cache and reinstall
+rm -rf node_modules .vite dist
+npm install
+npm test
+```
+
+### Build fails with "Cannot find module"
+
+TypeScript compilation error.
+
+**Fix**:
+```bash
+npm run build:check  # See specific errors
+# Check import paths in the error file
+# Verify file exists at the import path
+```
+
+### "Port 3001 already in use"
+
+Another process is using port 3001.
+
+**Fix**:
+```bash
+# Find and kill the process (Linux/Mac)
+lsof -i :3001
+kill <PID>
+
+# Or change port
+PORT=3002 npm run dev
+```
+
+### CORS errors in browser
+
+Frontend cannot reach backend API.
+
+**Fix**:
+1. Check `CLIENT_ORIGIN` env var matches your frontend URL
+2. Verify backend is running on configured port
+3. Check browser DevTools Network tab for actual error response
+
+## Project Scripts
+
+```bash
+npm run dev              # Start dev server
+npm run build            # Compile TypeScript and bundle assets
+npm run build:check      # Type check only
+npm test                 # Run all tests once
+npm run test:watch       # Run tests in watch mode
+npm run format           # Format code (if configured)
+npm run lint             # Lint code (if configured)
+```
+
+## File Structure Quick Reference
+
+```
+shortlist/
+├── client/src/              # React app (dev: :5173)
+├── server/src/              # Express API (dev: :3001)
+├── shared/                  # Shared types and scoring logic
+├── tests/                   # Integration tests
+├── dist/                    # Build output (after npm run build)
+├── docs/                    # This documentation
+├── package.json             # Dependencies and scripts
+└── .env                     # Local environment variables (git-ignored)
+```
+
+## Database Schema
+
+Shortlist uses three main tables in Supabase:
+
+### jobs
+```sql
+CREATE TABLE jobs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id UUID NOT NULL REFERENCES auth.users(id),
+  created_at TIMESTAMP DEFAULT now(),
+  criteria JSONB NOT NULL
+  -- criteria contains: title, department, location, employment, description,
+  --   requiredSkills, preferredSkills, minYears, educationRequirement,
+  --   technologies, requiredTasks, preferredTasks, weights, mandatory
+);
+```
+
+### candidates
+```sql
+CREATE TABLE candidates (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id UUID NOT NULL REFERENCES auth.users(id),
+  job_id UUID NOT NULL REFERENCES jobs(id),
+  created_at TIMESTAMP DEFAULT now(),
+  updated_at TIMESTAMP DEFAULT now(),
+  filename TEXT NOT NULL,
+  storage_path TEXT NOT NULL,
+  status TEXT DEFAULT 'Uploaded',
+  -- status: Uploaded, Extracting, Checking, Scored, Failed
+  source_text TEXT,
+  profile JSONB,
+  score JSONB,
+  eligibility TEXT,
+  review_status TEXT DEFAULT 'Unreviewed',
+  error TEXT
+);
+```
+
+### storage
+```
+bucket: "pdfs"
+permissions: authenticated users can access their own files
+path format: {user_id}/{job_id}/{file_id}.pdf or .docx
+```
+
+## Common Development Tasks
+
+### Add a new API endpoint
+
+1. Add route in `server/src/app.ts`
+2. Create function/handler as needed
+3. Update types in `shared/types/schema.ts` if needed
+4. Add tests in `server/src/__tests__/backend.test.ts`
+5. Test: `npm test`
+
+### Add a new React component
+
+1. Create in `client/src/components/`
+2. Import shared types as needed
+3. Add unit tests to `client/src/__tests__/`
+4. Import and use in other components
+5. Test: `npm test` and dev server
+
+### Update scoring algorithm
+
+1. Edit `shared/scoring/scoring.ts`
+2. Update tests in `tests/scoring.test.ts` or `tests/scoring-determinism.test.ts`
+3. Test: `npm test`
+4. Verify determinism: `npm test -- determinism`
+
+### Update types
+
+1. Edit `shared/types/schema.ts`
+2. Update validators and interfaces
+3. Run TypeScript check: `npm run build:check`
+4. Update relevant client and server code using old types
+
+## Performance Tips
+
+- **Large files**: CVs over 2 MB take longer to process. 4 MB is the max.
+- **API calls**: The `/api/workspace` endpoint returns all data. Consider pagination if many candidates.
+- **Build size**: The client bundle is ~618 KB. Consider code splitting if adding heavy dependencies.
+- **Dev mode**: React Fast Refresh makes changes instant. Backend changes require restart.
+
+## Need Help?
+
+- Check existing tests for examples of how to use APIs
+- Read `docs/STRUCTURE.md` for file organization
+- Read `docs/API.md` for endpoint documentation
+- Check error messages in browser console and server logs
