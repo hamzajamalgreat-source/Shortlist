@@ -4,7 +4,66 @@ SHORTLIST LAB 10 SUBMISSION
 Project: Shortlist - CV Screening Application
 Type: Web Application (Full-Stack)
 
-LIVE PUBLIC URL: [TO BE UPDATED AFTER VERCEL DEPLOYMENT]
+================================================================================
+LAB 10 - SHORTLIST PROJECT - LIVE PUBLIC URL
+================================================================================
+
+GitHub Repository:
+https://github.com/hamzajamalgreat-source/Shortlist
+
+One-Click Deployment:
+https://vercel.com/new?repo=hamzajamalgreat-source/Shortlist
+
+LIVE PUBLIC URL (UPDATE THIS AFTER DEPLOYMENT):
+https://shortlist-[your-deployment-id].vercel.app
+
+================================================================================
+DEPLOYMENT STATUS
+================================================================================
+
+Deploy on Vercel: [ ] Not started
+                   [ ] In progress
+                   [ ] Deployed - Live!
+
+Live URL (paste here after deployment):
+_____________________________________________________________________________
+
+Deployment Date: ________________
+
+Screenshots taken: [ ] Yes [ ] No
+
+Submission ready: [ ] Yes [ ] No
+
+================================================================================
+AFTER DEPLOYMENT, FOLLOW THESE STEPS:
+================================================================================
+
+1. Copy your Vercel URL above (looks like: https://shortlist-xxx.vercel.app)
+
+2. Test the app:
+   - Open the URL in your browser
+   - Wait for it to fully load
+   - Check that demo data is showing
+   - Try the FAQ button (bottom-right corner)
+
+3. Take 4 screenshots and save to Screenshots/ folder:
+   - 01-homepage.png
+   - 02-faq.png
+   - 03-job-form.png
+   - 04-vercel.png
+
+4. Create final submission:
+   - Create shortlist-source.zip (entire project)
+   - Place it in Lab10_Shortlist_Submission/
+   - Zip the entire Lab10_Shortlist_Submission/ folder
+   - Name it: Lab10_Shortlist_Submission.zip
+
+5. Submit to your instructor with:
+   - Lab10_Shortlist_Submission.zip
+   - Your live URL (from above)
+
+================================================================================
+
 
 After deployment on Vercel, replace the placeholder above with your actual public URL.
 

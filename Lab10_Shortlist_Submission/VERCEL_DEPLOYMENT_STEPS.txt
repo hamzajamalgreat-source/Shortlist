@@ -1,0 +1,130 @@
+================================================================================
+VERCEL DEPLOYMENT - 3 EASY STEPS (5 MINUTES)
+================================================================================
+
+Your GitHub repo is ready: https://github.com/hamzajamalgreat-source/Shortlist
+
+✓ Code pushed to GitHub
+✓ All tests passing (52/52)
+✓ Build verified
+✓ vercel.json configured
+
+Now deploy to Vercel in 3 clicks:
+
+================================================================================
+STEP 1: GO TO VERCEL IMPORT PAGE
+================================================================================
+
+Click this link (or go to https://vercel.com/new):
+https://vercel.com/new?repo=hamzajamalgreat-source/Shortlist
+
+This will:
+- Ask you to log in with GitHub (if not logged in)
+- Show your Shortlist repository
+- Pre-configure the import
+
+================================================================================
+STEP 2: CONFIGURE & DEPLOY
+================================================================================
+
+On the import page:
+
+1. Project Name: Keep as "Shortlist" (or change if you want)
+2. Framework: Select "Other" (generic Node.js)
+3. Root Directory: Keep empty (default)
+4. Build Command: Keep as "npm run build"
+5. Output Directory: Keep as "dist"
+6. Install Command: Keep as "npm ci"
+
+Then click: "Deploy"
+
+That's it! Vercel will:
+- Clone your repo
+- Run npm ci
+- Run npm run build
+- Deploy your app
+- Give you a live URL in 2-3 minutes
+
+================================================================================
+STEP 3: WAIT FOR DEPLOYMENT
+================================================================================
+
+You'll see:
+- "Building..." (1-2 min)
+- "Deploying..." (1 min)
+- "Ready!" with a green checkmark ✓
+
+Your deployment URL will look like:
+https://shortlist-[random].vercel.app
+
+Copy this URL.
+
+================================================================================
+AFTER DEPLOYMENT
+================================================================================
+
+1. Test your live app:
+   - Paste the URL in your browser
+   - Verify it loads without errors
+   - Try the FAQ button (bottom-right)
+   - Try creating a new job
+
+2. Take 4 screenshots:
+   - 01-homepage.png (app loaded)
+   - 02-faq.png (FAQ modal)
+   - 03-job-form.png (job form)
+   - 04-vercel.png (Vercel dashboard)
+   
+   Save to: Lab10_Shortlist_Submission\Screenshots\
+
+3. Update LIVE_URL.txt:
+   - Open: Lab10_Shortlist_Submission\LIVE_URL.txt
+   - Replace placeholder with your actual URL
+   - Save
+
+4. Create submission ZIP:
+   - Zip the entire Lab10_Shortlist_Submission folder
+   - Name it: Lab10_Shortlist_Submission.zip
+   - This is your final submission
+
+================================================================================
+IF DEPLOYMENT FAILS
+================================================================================
+
+Problem: "Build failed"
+Solution: Check the build logs in Vercel dashboard
+         Usually means environment variable missing
+         This app works without .env (demo mode)
+
+Problem: "No deployment found"
+Solution: Make sure you clicked "Deploy" button
+         Wait 2-3 minutes for deployment to complete
+         Refresh the page
+
+Problem: Page shows blank or 404
+Solution: Wait 1-2 minutes for cold start
+         Refresh the browser
+         Check browser console (F12) for errors
+
+================================================================================
+QUICK LINK
+================================================================================
+
+One-click deploy to Vercel:
+https://vercel.com/new?repo=hamzajamalgreat-source/Shortlist
+
+Then follow Step 2 above.
+
+================================================================================
+THAT'S IT!
+================================================================================
+
+Your app will be live and accessible to anyone with the URL.
+Your Vercel URL stays active for grading.
+
+Questions? See:
+- Lab10_Shortlist_Submission\Screenshots\INSTRUCTIONS.txt
+- LAB10_SUBMISSION_GUIDE.txt
+- SUBMISSION_README.md
+
+================================================================================
