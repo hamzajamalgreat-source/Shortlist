@@ -1,0 +1,89 @@
+================================================================================
+HOW TO REDEPLOY ON VERCEL - SUPER SIMPLE (1 MINUTE)
+================================================================================
+
+Your app has been FIXED. Now you just need to tell Vercel to rebuild it.
+
+This is literally 3 clicks. No coding, no confusion.
+
+================================================================================
+STEP 1: GO TO VERCEL DASHBOARD
+================================================================================
+
+Click this link:
+https://vercel.com/dashboard
+
+(If it asks you to log in, log in with GitHub)
+
+================================================================================
+STEP 2: FIND YOUR PROJECT
+================================================================================
+
+You should see a list of projects.
+
+Look for: "Shortlist" (or similar name)
+
+Click on it.
+
+================================================================================
+STEP 3: FIND THE REDEPLOY BUTTON
+================================================================================
+
+Once you click the project, look for one of these:
+
+Option A: Top right corner - Look for a button that says "Redeploy" or "Deploy"
+Option B: "Deployments" tab at the top - Click that, then click "Redeploy Latest"
+Option C: Look for "..." (three dots) menu, click it, find "Redeploy"
+
+Click whichever button you find. It might say:
+- "Redeploy"
+- "Deploy"
+- "Trigger deployment"
+- Or look like a circular arrow icon
+
+================================================================================
+STEP 4: WAIT
+================================================================================
+
+Vercel will start rebuilding your app. You'll see:
+- "Building..." (takes 1-2 minutes)
+- Then "Deployment..." (takes 1 minute)
+- Finally "Ready" with a green checkmark ✓
+
+================================================================================
+STEP 5: TEST IT
+================================================================================
+
+Once it shows "Ready", your app is live!
+
+Open your URL in a new tab:
+https://shortlist-delta-sable.vercel.app
+
+It should now:
+- Load the app ✓
+- Show demo data ✓
+- Let you click FAQ button ✓
+- Let you create jobs ✓
+
+================================================================================
+IF YOU CAN'T FIND THE BUTTON
+================================================================================
+
+Take a screenshot of your screen and send it to me.
+
+I can tell you exactly where to click.
+
+================================================================================
+THAT'S IT!
+================================================================================
+
+Just 3 clicks and your app will be fixed.
+
+The code is already updated and pushed to GitHub.
+Vercel just needs to rebuild it.
+
+Go to: https://vercel.com/dashboard
+
+Click your project → Click Redeploy → Wait 2-3 min → Done!
+
+================================================================================
