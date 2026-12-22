@@ -1,0 +1,233 @@
+================================================================================
+LAB 10 - QUICK START GUIDE
+GET YOUR LIVE URL IN 3 STEPS
+================================================================================
+
+YOU NEED:
+✅ GitHub account (free)
+✅ Vercel account (free) - sign up at vercel.com
+✅ 20 minutes
+
+================================================================================
+STEP 1: PUSH CODE TO GITHUB (5 minutes)
+================================================================================
+
+1. Open Command Prompt
+
+2. Go to project folder:
+   cd d:\SCD shortlist
+
+3. Push code to GitHub:
+   git push origin main
+
+   (If you get an error, run: git remote set-url origin https://github.com/YOUR_USERNAME/shortlist-lab10.git)
+
+✅ Code is now on GitHub
+
+================================================================================
+STEP 2: DEPLOY TO VERCEL (10 minutes)
+================================================================================
+
+1. Go to https://vercel.com
+2. Click "Sign Up" > Choose "GitHub"
+3. Authorize GitHub access
+4. Click "Add New Project"
+5. Click "Import Git Repository"
+6. Paste: https://github.com/YOUR_USERNAME/shortlist-lab10
+7. Click "Continue"
+8. Click "Deploy"
+
+Wait 2-3 minutes...
+
+✅ Deployment complete!
+
+You'll see your LIVE URL:
+   https://shortlist-lab10.vercel.app
+
+================================================================================
+STEP 3: TAKE SCREENSHOTS (5 minutes)
+================================================================================
+
+Screenshot 1: Open the live URL in browser
+   📸 Save as: 01-live-url.png
+   Shows:
+   - URL in address bar
+   - App loaded
+   - Demo data visible
+
+Screenshot 2: Click FAQ button (bottom-right)
+   📸 Save as: 02-faq-button.png
+   Shows:
+   - FAQ modal open
+   - 5 questions displayed
+
+Screenshot 3: Click "New Job" button
+   📸 Save as: 03-new-job.png
+   Shows:
+   - Job creation form
+   - Can enter data
+
+Screenshot 4: Vercel Dashboard (optional but good)
+   📸 Save as: 04-vercel-dashboard.png
+   Shows:
+   - Project deployed
+   - Green checkmark
+   - Live URL
+
+================================================================================
+SUBMISSION PACKAGE - GATHER THESE FILES
+================================================================================
+
+Create a folder: "Lab10_Shortlist_Submission"
+
+Copy these files into it:
+
+1. 📄 SUBMISSION_README.md (from project root)
+2. 📄 TESTING_LOG.md (from project root)
+3. 📄 LAB10_SUBMISSION_GUIDE.txt (from project root)
+4. 📦 shortlist-source.zip (zip the entire d:\SCD shortlist folder)
+5. 📸 Screenshots/ folder with 4 PNG images
+
+Create a text file: LIVE_URL.txt
+Write in it:
+   LIVE PUBLIC URL: https://shortlist-lab10.vercel.app
+   (Use your actual Vercel URL)
+
+================================================================================
+YOUR SUBMISSION STRUCTURE
+================================================================================
+
+Lab10_Shortlist_Submission/
+├── SUBMISSION_README.md
+├── TESTING_LOG.md
+├── LAB10_SUBMISSION_GUIDE.txt
+├── LIVE_URL.txt
+├── shortlist-source.zip
+└── Screenshots/
+    ├── 01-live-url.png
+    ├── 02-faq-button.png
+    ├── 03-new-job.png
+    └── 04-vercel-dashboard.png
+
+================================================================================
+WHAT THE INSTRUCTOR WILL CHECK
+================================================================================
+
+✅ Live URL opens in browser
+✅ App fully functional
+✅ Demo data visible
+✅ FAQ button works
+✅ Can create jobs
+✅ Screenshots prove it's running
+✅ Source code included
+✅ All 52 tests documented as passing
+
+================================================================================
+WHAT YOU GET
+================================================================================
+
+✅ Live public URL that anyone can access
+✅ App running 24/7 on Vercel servers
+✅ Proof screenshots
+✅ Complete source code
+✅ Full documentation
+✅ Testing logs (52 tests passing)
+✅ Lab 10 submission ready
+✅ Likely full marks!
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Cannot find module" when deploying
+FIX: Make sure you ran: npm install && npm run build locally first
+
+PROBLEM: Deploy fails with "Build error"
+FIX: Check Vercel logs (click project > Deployments > see build log)
+
+PROBLEM: Live URL shows blank page
+FIX: Wait 1 minute and refresh. If still blank, check browser console (F12)
+
+PROBLEM: Can't push to GitHub
+FIX: Run: git config --global user.email "your@email.com"
+     git config --global user.name "Your Name"
+
+PROBLEM: Vercel won't connect to GitHub repo
+FIX: Make sure repository is PUBLIC, not private
+
+================================================================================
+VERIFY IT WORKS
+================================================================================
+
+After deployment, open the live URL and check:
+
+[ ] App loads without errors
+[ ] "Overview" page visible
+[ ] Sample job and candidates shown
+[ ] FAQ button in bottom-right corner
+[ ] Can click FAQ and open questions
+[ ] Can click "New Job" to create a job
+[ ] "Upload CVs" button visible
+[ ] Responsive on mobile (try on phone)
+[ ] No red error messages
+
+If all checked: ✅ READY TO SUBMIT!
+
+================================================================================
+TIMELINE
+================================================================================
+
+Task                          Time      Status
+─────────────────────────────────────────────
+Push to GitHub                5 min     ⏱️
+Deploy to Vercel              10 min    ⏱️
+Take screenshots              5 min     📸
+Gather submission files       5 min     📦
+─────────────────────────────────────────────
+TOTAL                         25 min    ✅ DONE
+
+================================================================================
+FINAL CHECKLIST
+================================================================================
+
+Before submitting, verify:
+
+[ ] GitHub repository created and code pushed
+[ ] Vercel project deployed (green checkmark)
+[ ] Live URL working and showing app
+[ ] 4+ screenshots taken
+[ ] LIVE_URL.txt created with your URL
+[ ] Source ZIP created
+[ ] All files in submission folder
+[ ] No errors or red messages
+[ ] Ready to email to instructor
+
+================================================================================
+HOW TO SUBMIT
+================================================================================
+
+1. Zip the entire "Lab10_Shortlist_Submission" folder
+2. Email to instructor OR upload to assignment portal
+3. Include in message:
+   - Live URL: https://shortlist-lab10.vercel.app
+   - Project name: Shortlist
+   - Type: Web Application
+   - Status: Ready
+
+================================================================================
+THAT'S IT!
+================================================================================
+
+You now have:
+✅ Live public URL
+✅ Working web application
+✅ Proof screenshots
+✅ Complete source code
+✅ Full documentation
+✅ Lab 10 submission complete
+
+Questions? Check DEPLOY_TO_VERCEL.md for detailed steps.
+
+Good luck with your submission! 🚀
+
+================================================================================
