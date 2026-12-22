@@ -1,0 +1,26 @@
+SHORTLIST LAB 10 SUBMISSION
+==========================
+
+Project: Shortlist - CV Screening Application
+Type: Web Application (Full-Stack)
+
+LIVE PUBLIC URL: [TO BE UPDATED AFTER VERCEL DEPLOYMENT]
+
+After deployment on Vercel, replace the placeholder above with your actual public URL.
+
+Example: https://shortlist-lab10.onvercel.app
+         https://shortlist-lab10.vercel.app
+
+The app runs in demo mode - no login required.
+All features are fully functional.
+
+To get your URL:
+1. Create GitHub repository at github.com/new
+2. Name it: shortlist-lab10
+3. Set to PUBLIC
+4. Push code: git push -u origin main
+5. Go to vercel.com and import the repository
+6. Deploy
+7. Copy the URL from Vercel dashboard
+
+Your URL will be displayed after successful deployment.

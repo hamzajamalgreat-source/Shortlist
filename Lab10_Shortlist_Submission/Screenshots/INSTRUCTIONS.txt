@@ -1,0 +1,77 @@
+SCREENSHOT INSTRUCTIONS - Lab 10 Submission
+============================================
+
+After your app is deployed on Vercel, take these 4 screenshots:
+
+SCREENSHOT 1: HOMEPAGE (01-homepage.png)
+------------------------------------------
+1. Open your Vercel URL in a browser
+2. Wait for the app to fully load
+3. Take a screenshot showing:
+   - The URL in the address bar
+   - The Shortlist app interface loaded
+   - Demo job and candidates visible
+4. Save as: 01-homepage.png
+
+SCREENSHOT 2: FAQ BUTTON (02-faq.png)
+----------------------------------------
+1. On the homepage, scroll down to the bottom-right corner
+2. Find the floating "FAQ" button (blue circle)
+3. Click the FAQ button to open the modal
+4. Take a screenshot showing:
+   - FAQ modal open
+   - 5 questions displayed
+   - Input field visible
+5. Save as: 02-faq.png
+
+SCREENSHOT 3: JOB CREATION (03-job-form.png)
+----------------------------------------------
+1. Click the "New job" button on the page
+2. Wait for the job creation form to appear
+3. Take a screenshot showing:
+   - Job creation dialog/form open
+   - Input fields visible
+   - Form is functional
+4. Save as: 03-job-form.png
+
+SCREENSHOT 4: VERCEL DASHBOARD (04-vercel.png)
+-----------------------------------------------
+1. Go to https://vercel.com
+2. Sign in to your account
+3. Find your "shortlist-lab10" project
+4. Take a screenshot showing:
+   - Project name: shortlist-lab10
+   - Status: "Ready" (green checkmark)
+   - Deployment successful
+   - Your public URL visible
+5. Save as: 04-vercel.png
+
+FILE LOCATIONS
+==============
+Save all 4 screenshots in this folder:
+Lab10_Shortlist_Submission\Screenshots\
+
+Naming Convention:
+- 01-homepage.png
+- 02-faq.png
+- 03-job-form.png
+- 04-vercel.png
+
+TIPS
+====
+✓ Take screenshots at 1920x1080 or higher resolution
+✓ Make sure text is readable
+✓ Include the full page or modal in the frame
+✓ For mobile test: Optional 5th screenshot of responsive design
+✓ Save as PNG format (not JPG)
+
+AFTER TAKING SCREENSHOTS
+=========================
+1. Place all 4 PNG files in this Screenshots folder
+2. Update the LIVE_URL.txt file with your actual Vercel URL
+3. Create a ZIP of your entire project: shortlist-source.zip
+4. Place shortlist-source.zip in Lab10_Shortlist_Submission\
+5. Create a final ZIP of the entire Lab10_Shortlist_Submission\ folder
+6. Submit to your instructor
+
+That's it! You'll have everything needed for Lab 10 submission.
