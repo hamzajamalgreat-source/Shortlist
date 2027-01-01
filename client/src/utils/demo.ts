@@ -32,15 +32,9 @@ export function sampleCandidates(job: Job = sampleJob): Candidate[] {
 }
 export function seedDemo(): WorkspaceData { return { jobs: [sampleJob], candidates: sampleCandidates() }; }
 export function loadDemo(): WorkspaceData {
-    try {
-        const saved = localStorage.getItem(KEY);
-        if (saved) {
-            const data = JSON.parse(saved);
-            if (Array.isArray(data.jobs) && Array.isArray(data.candidates))
-                return data;
-        }
-    }
-    catch { /* Invalid local demo data is replaced with the documented sample workspace. */ }
+    // Always return fresh demo data - don't use cached localStorage
     return seedDemo();
 }
-export function saveDemo(data: WorkspaceData) { localStorage.setItem(KEY, JSON.stringify(data)); }
+export function saveDemo(data: WorkspaceData) { 
+    // Don't save to localStorage - always use fresh demo data
+}
