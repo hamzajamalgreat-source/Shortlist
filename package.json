@@ -5,7 +5,7 @@
     "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite --config client/vite.config.ts",
-    "build": "echo VITE_SUPABASE_URL=$VITE_SUPABASE_URL > .env.local && echo VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY >> .env.local && tsc --noEmit && vite build --config client/vite.config.ts",
+    "build": "node create-env.js && tsc --noEmit && vite build --config client/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "start": "tsx server/index.ts"
