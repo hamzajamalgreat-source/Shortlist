@@ -1,0 +1,49 @@
+SARAH JOHNSON
+New York, NY | sarah.johnson@email.com | linkedin.com/in/sarahjohnson
+
+FULL-STACK DEVELOPER
+
+PROFESSIONAL SUMMARY
+Full-stack Developer with 4 years of professional experience building web applications. Strong proficiency in React for frontend development and Node.js for backend. Solid experience with TypeScript and PostgreSQL databases.
+
+SKILLS
+React (Advanced) | TypeScript (Intermediate) | Node.js (Advanced) | PostgreSQL (Advanced) | JavaScript (Advanced) | CSS (Advanced) | Express.js (Intermediate) | MongoDB (Intermediate) | Git (Advanced) | RESTful APIs (Advanced)
+
+WORK EXPERIENCE
+
+FULL-STACK DEVELOPER
+WebSolutions Inc. | New York, NY | March 2020 - Present (3+ years)
+- Developed and maintained React-based web applications for enterprise clients
+- Built Node.js microservices and REST APIs
+- Worked with PostgreSQL for database design and optimization
+- Implemented TypeScript in both frontend and backend projects
+- Collaborated with team to deliver 15+ projects on schedule
+
+JUNIOR FULL-STACK DEVELOPER
+StartupABC | Remote | July 2019 - February 2020 (8 months)
+- Built React frontend components for e-commerce platform
+- Developed Node.js API endpoints
+- Worked with PostgreSQL database for customer data management
+- Wrote unit and integration tests
+- Participated in code reviews
+
+INTERN - WEB DEVELOPMENT
+LocalTech | Part-time | June 2019 - June 2019 (1 month)
+- Learned React and started first web development project
+- Implemented basic HTML, CSS, and JavaScript features
+
+EDUCATION
+BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY
+State University | Graduated: May 2019
+GPA: 3.5/4.0
+
+KEY PROJECTS
+- E-commerce Platform: React frontend with Node.js API, PostgreSQL database, processing 1000+ transactions daily
+- Customer Management System: Full-stack application with React UI and Node.js REST API
+- Dashboard: Real-time data visualization using React and Node.js
+
+TECHNICAL SKILLS
+Frontend: React, HTML5, CSS3, TypeScript, Redux
+Backend: Node.js, Express.js, TypeScript, REST APIs
+Database: PostgreSQL, MongoDB
+DevOps: Git, npm, Docker basics

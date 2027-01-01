@@ -1,0 +1,58 @@
+JOHN SMITH
+San Francisco, CA | john.smith@email.com | linkedin.com/in/johnsmith | github.com/johnsmith
+
+SENIOR REACT ENGINEER
+
+PROFESSIONAL SUMMARY
+Experienced Senior React Developer with 5 years of hands-on experience building scalable web applications. Expertise in React, TypeScript, and Node.js. Proven track record of delivering high-quality, performant applications at enterprise companies.
+
+CORE COMPETENCIES
+React (Expert) | TypeScript (Advanced) | Node.js (Advanced) | PostgreSQL (Intermediate) | JavaScript (Expert) | HTML5/CSS3 (Advanced) | Docker (Intermediate) | REST APIs (Advanced) | Agile/Scrum (Advanced)
+
+PROFESSIONAL EXPERIENCE
+
+SENIOR FRONTEND ENGINEER
+TechCorp Inc. | San Francisco, CA | June 2021 - Present (2.5 years)
+- Led development of React-based dashboard processing 10M+ transactions daily using TypeScript
+- Architected and implemented reusable component library using React and TypeScript
+- Optimized application performance, reducing load time by 40%
+- Mentored 3 junior developers in React and TypeScript best practices
+- Implemented state management using Redux with TypeScript
+- Collaborated with Node.js backend team on API integration
+
+REACT DEVELOPER  
+StartupXYZ | San Francisco, CA | January 2019 - May 2021 (2.5 years)
+- Developed React applications with TypeScript from ground up
+- Built full-stack features using React frontend and Node.js backend
+- Integrated PostgreSQL database queries through Node.js APIs
+- Participated in code reviews and contributed to technical standards
+- Managed state using React Context and custom hooks
+- Implemented responsive designs with CSS and React
+
+FRONTEND DEVELOPER
+WebAgency | Remote | July 2018 - December 2018 (6 months)
+- Built React components for multiple client projects
+- Worked with HTML, CSS, and JavaScript to create interactive interfaces
+- Collaborated with designers and backend developers
+
+EDUCATION
+BACHELOR OF SCIENCE IN COMPUTER SCIENCE
+University of California, Berkeley | Graduated: May 2018
+GPA: 3.8/4.0
+
+PROJECTS & ACHIEVEMENTS
+- Real-time Dashboard: Built React + Node.js + PostgreSQL application processing 100K events/minute with live updates
+- Component Library: Created 50+ reusable React components with TypeScript, reducing development time by 30%
+- Payment Integration: Implemented payment processing system using React frontend and Node.js backend
+
+CERTIFICATIONS
+- Advanced React & TypeScript (Completed 2023)
+- AWS Solutions Architect Associate (2022)
+
+TECHNICAL SKILLS DETAIL
+Programming Languages: JavaScript, TypeScript, Python, SQL
+Frontend: React, Redux, Context API, Hooks, CSS-in-JS
+Backend: Node.js, Express.js, REST APIs
+Databases: PostgreSQL, MongoDB
+Tools & Platforms: Git, GitHub, Docker, Webpack, npm, VS Code
+Methodologies: Agile, Scrum, Test-Driven Development

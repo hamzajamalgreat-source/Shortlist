@@ -1,0 +1,55 @@
+MICHAEL BROWN
+Seattle, WA | michael.brown@email.com | linkedin.com/in/michaelbrown
+
+SENIOR BACKEND ENGINEER
+
+PROFESSIONAL SUMMARY
+Senior Backend Engineer with 6 years of experience building scalable server-side applications. Expert in Python, Django, and PostgreSQL. Passionate about building robust APIs and database systems that power large-scale applications.
+
+CORE SKILLS
+Python (Expert) | Django (Expert) | PostgreSQL (Expert) | SQL (Expert) | REST APIs (Advanced) | Docker (Advanced) | Kubernetes (Intermediate) | Linux (Advanced) | AWS (Intermediate) | DRF - Django REST Framework (Advanced)
+
+PROFESSIONAL EXPERIENCE
+
+SENIOR BACKEND ENGINEER
+DataCorp | Seattle, WA | January 2020 - Present (3+ years)
+- Architected and built microservices using Python and Django
+- Managed PostgreSQL databases with billions of records
+- Implemented REST APIs using Django REST Framework
+- Optimized database queries reducing response time by 60%
+- Led team of 4 backend developers
+- Implemented Docker containerization for all services
+
+BACKEND ENGINEER
+PythonStartup | Remote | July 2017 - December 2019 (2.5 years)
+- Built Django applications processing millions of transactions
+- Designed and optimized PostgreSQL databases
+- Implemented REST APIs and GraphQL endpoints
+- Wrote comprehensive unit and integration tests
+- Managed deployment and infrastructure with Docker and Kubernetes
+
+JUNIOR DEVELOPER
+TechCompany | Seattle, WA | June 2017 - June 2017 (1 month)
+- Developed basic Python scripts
+- Assisted with Django development
+
+EDUCATION
+BACHELOR OF SCIENCE IN COMPUTER SCIENCE
+University of Washington | Graduated: May 2017
+GPA: 3.7/4.0
+
+TECHNICAL EXPERTISE
+Languages: Python, SQL, Bash, Go
+Web Frameworks: Django, Django REST Framework, Flask
+Databases: PostgreSQL (expert), MongoDB (familiar)
+DevOps: Docker, Kubernetes, AWS, Linux
+Tools: Git, Jenkins, PostgreSQL, pgAdmin
+
+KEY PROJECTS
+- Payment Processing System: Django + PostgreSQL handling 10M transactions daily
+- Analytics Platform: Python + PostgreSQL processing 100GB daily data
+- Microservices Architecture: Built 10+ services with Django and Docker
+
+CERTIFICATIONS
+- AWS Solutions Architect (2021)
+- Django Advanced Developer (2020)

@@ -1,0 +1,89 @@
+EMILY RODRIGUEZ
+San Francisco, CA | emily.rodriguez@email.com | linkedin.com/in/emilyrodriguez
+
+PRINCIPAL ENGINEER - FULL-STACK
+
+PROFESSIONAL SUMMARY
+Accomplished Principal Engineer with 12 years of comprehensive software development experience across full-stack development. Expert in React, TypeScript, Node.js, and system architecture. Proven ability to lead technical initiatives and drive innovation at Fortune 500 companies.
+
+EXPERTISE
+React (Expert, 7 years) | TypeScript (Expert, 6 years) | Node.js (Expert, 6 years) | PostgreSQL (Expert) | Architecture (Expert) | System Design (Expert) | Docker (Expert) | AWS (Expert) | Kubernetes (Advanced) | GraphQL (Advanced)
+
+PROFESSIONAL EXPERIENCE
+
+PRINCIPAL ENGINEER
+TechGiant Inc. | San Francisco, CA | May 2020 - Present (3+ years)
+- Led architectural decisions for platform serving 50M+ users
+- Built React applications with TypeScript, handling 100K+ concurrent users
+- Architected Node.js microservices processing 1M requests per minute
+- Designed and optimized PostgreSQL databases at scale
+- Mentored 15+ engineers in best practices
+- Implemented Docker and Kubernetes infrastructure
+- Managed AWS infrastructure and costs
+- Drove technical innovation initiatives
+
+SENIOR STAFF ENGINEER
+CloudCorp | San Francisco, CA | January 2019 - April 2020 (1.5 years)
+- Architected full-stack platform using React, Node.js, and PostgreSQL
+- Led team of 12 engineers building core services
+- Implemented TypeScript across entire codebase
+- Designed and implemented CI/CD pipelines
+- Mentored senior engineers
+
+ENGINEERING MANAGER / LEAD
+InnovateTech | San Francisco, CA | July 2016 - December 2018 (2+ years)
+- Managed engineering team of 8 developers
+- Architected React-based dashboard with TypeScript
+- Built Node.js API layer
+- Managed PostgreSQL clusters
+
+SENIOR FULL-STACK ENGINEER
+WebScale Inc. | San Jose, CA | March 2014 - June 2016 (2+ years)
+- Built large-scale React applications
+- Developed Node.js backend services
+- Worked with PostgreSQL at scale
+- Implemented Docker containerization
+
+FULL-STACK ENGINEER
+StartupPro | Remote | January 2012 - February 2014 (2+ years)
+- Developed web applications with JavaScript
+- Built backend services and APIs
+- Worked with SQL databases
+
+EDUCATION
+MASTER OF SCIENCE IN SOFTWARE ENGINEERING
+Stanford University | Graduated: June 2011
+Thesis: Large-Scale Distributed Systems
+
+BACHELOR OF SCIENCE IN COMPUTER SCIENCE
+UC Berkeley | Graduated: May 2009
+GPA: 3.9/4.0
+Honors: Summa Cum Laude
+
+TECHNICAL SKILLS
+Frontend: React (7+ years), TypeScript (6+ years), HTML5, CSS3, Redux, GraphQL, Webpack
+Backend: Node.js (6+ years), Express, TypeScript, Python, Go
+Database: PostgreSQL (8+ years), MongoDB, Redis, Elasticsearch
+DevOps: Docker (8+ years), Kubernetes (5+ years), AWS (7+ years), Jenkins, Terraform
+Architecture: Microservices, Event-Driven, System Design, Scalability, Performance
+
+KEY ACHIEVEMENTS
+- Scaled React application from 1M to 50M daily active users
+- Architected Node.js system handling 1M req/min with <100ms latency
+- Led migration of 200+ microservices from legacy to modern architecture
+- Established engineering practices adopted by 100+ engineers
+- Received Principal Engineer promotion (top 1% of engineers)
+
+PATENTS & PUBLICATIONS
+- 2 patents in distributed systems and caching (2019, 2021)
+- Published technical articles on Medium with 500K+ views
+- Spoke at React Conf, NodeJS Summit, and KubernetesCon
+
+CERTIFICATIONS
+- AWS Solutions Architect Professional (2020)
+- Kubernetes Administrator (2019)
+- Advanced React & TypeScript (2018)
+
+AWARDS
+- Engineer of the Year (2020)
+- Technical Leadership Award (2021)

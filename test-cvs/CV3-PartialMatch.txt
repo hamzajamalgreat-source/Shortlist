@@ -1,0 +1,49 @@
+ALEX CHEN
+Portland, OR | alex.chen@email.com | linkedin.com/in/alexchen
+
+JUNIOR REACT DEVELOPER
+
+PROFESSIONAL SUMMARY
+Junior React Developer with 1.5 years of professional experience. Passionate about building user interfaces with React and JavaScript. Currently learning TypeScript and backend development.
+
+SKILLS
+React (Intermediate) | JavaScript (Advanced) | HTML5 (Advanced) | CSS3 (Advanced) | Git (Intermediate) | APIs (Basic) | jQuery (Basic) | Bootstrap (Intermediate)
+
+WORK EXPERIENCE
+
+JUNIOR FRONTEND DEVELOPER
+WebDesignStudio | Portland, OR | September 2022 - Present (1 year 4 months)
+- Developed React components for client websites
+- Wrote HTML, CSS, and JavaScript for responsive designs
+- Debugged and fixed frontend issues
+- Participated in daily standup meetings
+- Learned React and modern JavaScript practices
+
+INTERN - WEB DEVELOPMENT
+DesignCo | Portland, OR | June 2022 - August 2022 (3 months)
+- Built static websites with HTML, CSS, and jQuery
+- Assisted senior developers with React projects
+- Learned fundamentals of web development
+
+EDUCATION
+BOOTCAMP - FULL-STACK WEB DEVELOPMENT
+Coding Bootcamp | Graduated: May 2022
+Focused on JavaScript, React, HTML/CSS
+
+HIGH SCHOOL DIPLOMA
+Portland High School | Graduated: 2018
+
+PROJECTS
+- Personal Portfolio Website: Built with React, showcasing projects and skills
+- Todo Application: Simple React app with state management
+- Weather App: React app that fetches data from an API
+
+TECHNICAL SKILLS
+Frontend: React, JavaScript, HTML5, CSS3, Bootstrap
+Learning: TypeScript, Node.js, APIs, Git
+Familiar with: jQuery, npm
+
+ADDITIONAL INFO
+- Actively learning TypeScript and Node.js through online courses
+- Contributing to open-source React projects on GitHub
+- Completed React certification course
