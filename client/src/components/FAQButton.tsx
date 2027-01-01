@@ -14,10 +14,19 @@ interface Message {
   answer?: string;
 }
 
+// Demo FAQs - always available
+const demoFAQs: FAQItem[] = [
+  { id: '1', question: 'How do I create a new job?', answer: 'Click the "New job" button at the top. Fill in the job title, department, location, and required skills. Set the weighting for skills, experience, projects, and education.' },
+  { id: '2', question: 'How do I upload candidate CVs?', answer: 'Click "Upload CV" and select PDF or DOCX files. The system will extract candidate information automatically and calculate a score based on your job criteria.' },
+  { id: '3', question: 'What do the scores mean?', answer: 'Scores are calculated based on how well candidates match your job criteria. A higher score means better match, but you should always review the evidence before making decisions.' },
+  { id: '4', question: 'Can I export results?', answer: 'Yes! Click the "Export to CSV" button to download a spreadsheet with candidate names, scores, and eligibility status that you can share with your team.' },
+  { id: '5', question: 'Is my data private?', answer: 'Yes. In demo mode, all data stays in your browser. When logged in, CVs are securely stored and only accessible to your account.' }
+];
+
 export function FAQButton({ token }: { token: string }) {
-  const [faqs, setFaqs] = useState<FAQItem[]>([]);
+  const [faqs, setFaqs] = useState<FAQItem[]>(demoFAQs);
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -25,6 +34,15 @@ export function FAQButton({ token }: { token: string }) {
 
   useEffect(() => {
     if (!open) return;
+    
+    // In demo mode or without token, use demo FAQs
+    if (!token) {
+      setFaqs(demoFAQs);
+      setLoading(false);
+      return;
+    }
+
+    // Try to fetch from API if token is available
     const fetchFAQs = async () => {
       try {
         const response = await fetch('/api/faq', {
@@ -36,15 +54,14 @@ export function FAQButton({ token }: { token: string }) {
         const data = await response.json();
         setFaqs(data);
       } catch (e) {
-        setError(e instanceof Error ? e.message : 'Failed to load FAQs');
+        // Fall back to demo FAQs on error
+        setFaqs(demoFAQs);
       } finally {
         setLoading(false);
       }
     };
 
-    if (token) {
-      fetchFAQs();
-    }
+    fetchFAQs();
   }, [token, open]);
 
   useEffect(() => {

@@ -13,9 +13,6 @@ export function sampleCandidates(job: Job = sampleJob): Candidate[] {
         { name: 'Sofia Martinez', headline: 'UI Engineer & Design Systems', skills: ['React', 'TypeScript', 'CSS', 'Accessibility', 'Figma'], start: '2022-01', edu: 'related', role: true, detail: true, tech: ['React', 'TypeScript', 'CSS'], required: true },
         { name: 'Oliver Chen', headline: 'Full Stack Developer', skills: ['React', 'TypeScript', 'CSS', 'Next.js'], start: '2021-07', edu: 'meets', role: true, detail: false, tech: ['React', 'TypeScript'], required: true },
         { name: 'Aisha Rahman', headline: 'React Developer', skills: ['React', 'CSS', 'Accessibility', 'Testing'], start: '2022-11', edu: 'meets', role: true, detail: true, tech: ['React', 'CSS'], required: true },
-        { name: 'James Wilson', headline: 'Frontend Developer', skills: ['React', 'TypeScript', 'CSS'], start: '2024-01', edu: 'meets', role: true, detail: false, tech: ['React', 'TypeScript'], required: false },
-        { name: 'Lily Thompson', headline: 'Product Engineer', skills: ['TypeScript', 'CSS', 'Accessibility', 'Figma'], start: '2020-06', edu: 'not_stated', role: true, detail: true, tech: ['TypeScript', 'CSS'], required: true },
-        { name: 'Noah Patel', headline: 'Frontend Engineer', skills: ['React', 'TypeScript', 'CSS', 'Accessibility'], start: '2021-09', edu: 'meets', role: true, detail: true, tech: ['React', 'TypeScript', 'CSS'], required: true },
     ];
     const list = people.map((person, i) => {
         const skillEvidence = person.skills.map(s => `Used ${s} to build production web interfaces.`);
