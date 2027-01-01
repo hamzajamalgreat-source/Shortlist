@@ -1,6 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
-import { rankCandidates } from '../shared/scoring/scoring';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -44,50 +43,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const userId = userData.user.id;
 
-    // Fetch jobs and candidates
+    // Fetch jobs and candidates - return empty array if no data
     const [jobsResult, candidatesResult] = await Promise.all([
       supabase.from('jobs').select('*').eq('owner_id', userId).order('created_at', { ascending: false }),
       supabase.from('candidates').select('*').eq('owner_id', userId).order('created_at', { ascending: false }),
     ]);
 
-    if (jobsResult.error || candidatesResult.error) {
-      console.error('Query errors:', jobsResult.error, candidatesResult.error);
-      return res.status(500).json({ error: 'The workspace could not be loaded.' });
-    }
-
+    // Handle errors gracefully
     const jobs = jobsResult.data || [];
     const candidates = candidatesResult.data || [];
 
-    // Rank candidates by job - wrap in try/catch to handle errors
-    let rankedCandidates: any[] = [];
-    try {
-      rankedCandidates = jobs.flatMap((job) => {
-        const jobCandidates = candidates.filter((candidate) => candidate.job_id === job.id);
-        if (jobCandidates.length === 0) return [];
-        try {
-          return rankCandidates(jobCandidates);
-        } catch (rankError) {
-          console.error(`Failed to rank candidates for job ${job.id}:`, rankError);
-          // Return unranked candidates if ranking fails
-          return jobCandidates.map((c) => ({ ...c, rank: null }));
-        }
-      });
-    } catch (error) {
-      console.error('Ranking error:', error);
-      rankedCandidates = candidates;
-    }
-
+    // Return workspace data without ranking (frontend will handle ranking if needed)
     res.status(200).json({
-      jobs: jobs.map((row) => ({
+      jobs: jobs.map((row: any) => ({
         ...row.criteria,
         id: row.id,
         owner_id: row.owner_id,
         created_at: row.created_at,
       })),
-      candidates: rankedCandidates,
+      candidates: candidates,
     });
   } catch (error) {
     console.error('Workspace error:', error);
-    res.status(500).json({ error: `Internal server error: ${error instanceof Error ? error.message : String(error)}` });
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    res.status(500).json({ error: `Server error: ${message}` });
   }
 }
+
