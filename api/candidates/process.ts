@@ -1,9 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 import { scoreCandidate } from '../../shared/scoring/scoring';
-import * as pdfParse from 'pdf-parse/legacy/index.js';
+import pdfParse from 'pdf-parse';
 import * as mammoth from 'mammoth';
-import fetch from 'node-fetch';
 
 async function getAuth(req: VercelRequest) {
   const authHeader = req.headers.authorization;
@@ -69,7 +68,7 @@ async function extractProfile(text: string, jobCriteria: any) {
   "projects": [{ "name": "project", "technologies": ["tech"], "technologyEvidence": "quote", "requiredTaskEvidence": "quote", "preferredTaskEvidence": "quote", "roleEvidence": "quote", "detailEvidence": "quote" }]
 }`;
 
-  const response = await fetch(apiUrl, {
+  const response = await global.fetch(apiUrl, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,

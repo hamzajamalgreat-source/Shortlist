@@ -21,8 +21,6 @@ async function getAuth(req: VercelRequest) {
   return { supabase, userId: user.user.id };
 }
 
-export const config = { api: { bodyParser: false } };
-
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     if (req.method !== 'POST') {
@@ -30,7 +28,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const { supabase, userId } = await getAuth(req);
-    const { id: jobId } = req.query;
+    const { jobId } = req.query;
 
     if (!jobId) {
       return res.status(400).json({ error: 'Job ID required' });
@@ -48,37 +46,40 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(404).json({ error: 'Job not found' });
     }
 
-    // Parse multipart form data manually
-    let filename = '';
-    let fileBuffer: Buffer | null = null;
-    let boundaryMatch = (req.headers['content-type'] || '').match(/boundary=([^;]+)/);
-    
+    // Parse multipart form - collect raw body
+    let rawBody = '';
+    for await (const chunk of req) {
+      rawBody += chunk.toString('binary');
+    }
+
+    // Extract boundary
+    const contentType = req.headers['content-type'] || '';
+    const boundaryMatch = contentType.match(/boundary=([^\s;]+)/);
     if (!boundaryMatch) {
       return res.status(400).json({ error: 'Invalid multipart data' });
     }
 
     const boundary = boundaryMatch[1];
-    let body = '';
-    
-    // Collect all data
-    for await (const chunk of req) {
-      body += chunk.toString();
-    }
+    const separator = `--${boundary}`;
+    const parts = rawBody.split(separator);
 
-    // Parse multipart manually
-    const parts = body.split(`--${boundary}`);
-    
+    let filename = '';
+    let fileBuffer: Buffer | null = null;
+
     for (const part of parts) {
-      if (part.includes('Content-Disposition: form-data') && part.includes('name="file"')) {
+      if (part.includes('name="file"')) {
         const filenameMatch = part.match(/filename="([^"]+)"/);
         if (filenameMatch) {
           filename = filenameMatch[1];
         }
-        
-        // Extract file content (after headers)
-        const contentStart = part.indexOf('\r\n\r\n') + 4;
-        const contentEnd = part.lastIndexOf('\r\n');
-        fileBuffer = Buffer.from(part.slice(contentStart, contentEnd), 'binary');
+
+        // Find the binary data (after the headers and blank line)
+        const headerEnd = part.indexOf('\r\n\r\n');
+        if (headerEnd !== -1) {
+          const dataStart = headerEnd + 4;
+          const dataEnd = part.lastIndexOf('\r\n');
+          fileBuffer = Buffer.from(part.slice(dataStart, dataEnd), 'binary');
+        }
       }
     }
 
