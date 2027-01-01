@@ -5,7 +5,7 @@
     "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite --config client/vite.config.ts",
-    "build": "tsc --noEmit && VITE_SUPABASE_URL=$VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY SUPABASE_URL=$SUPABASE_URL SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY GROQ_API_KEY=$GROQ_API_KEY GROQ_MODEL=$GROQ_MODEL OPENAI_API_KEY=$OPENAI_API_KEY OPENAI_MODEL=$OPENAI_MODEL vite build --config client/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config client/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "start": "tsx server/index.ts"
