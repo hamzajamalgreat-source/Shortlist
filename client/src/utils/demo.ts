@@ -1,6 +1,7 @@
 import type { Candidate, Job, Profile, WorkspaceData } from '../../../shared/types/schema';
 import { scoreCandidate, rankCandidates } from '../../../shared/scoring/scoring';
 const KEY = 'shortlist-demo-v1';
+// DEPLOYMENT TRIGGER - Updated 2026-12-22
 export const sampleJob: Job = {
     id: 'demo-job-1', owner_id: 'demo', created_at: '2026-11-12T09:00:00Z', title: 'Senior Frontend Developer', department: 'Engineering', location: 'Remote', employment: 'Full-time',
     description: 'Build accessible, responsive web experiences with React and TypeScript. Collaborate with design, maintain component systems, and improve application performance.',
