@@ -25,7 +25,15 @@ export async function api<T>(path: string, token: string, init: RequestInit = {}
     headers.set('Authorization', `Bearer ${token}`);
     if (init.body && !(init.body instanceof FormData))
         headers.set('Content-Type', 'application/json');
-    const response = await fetch(`/api${path}`, { ...init, headers, signal: init.signal ?? AbortSignal.timeout(120000) });
+    
+    // Construct API URL - works both locally and on Vercel
+    let apiUrl = `/api${path}`;
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && !window.location.hostname.startsWith('127.')) {
+        // On production (Vercel), use relative paths which will route to functions
+        apiUrl = `/api${path}`;
+    }
+    
+    const response = await fetch(apiUrl, { ...init, headers, signal: init.signal ?? AbortSignal.timeout(120000) });
     const body = await response.json().catch(() => ({ error: 'The server returned an unreadable response.' }));
     if (!response.ok)
         throw new Error(typeof body.error === 'string' ? body.error : body.error?.message ?? body.message ?? `Request failed (${response.status}).`);
